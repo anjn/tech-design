@@ -1,9 +1,9 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="960" height="504" viewBox="0 0 960 504" font-family="Arial, sans-serif">
 <title>Light / Dark — tech-design</title>
 <g transform="translate(0 0)">
-<rect x="0" y="0" width="480" height="504" fill="#F2F2F2" stroke="none"/>
+<rect x="0" y="0" width="480" height="504" fill="#FCFCFC" stroke="none"/>
 <text x="26" y="44" fill="#424245" font-size="26" font-weight="600">Light</text>
-<text x="26" y="76" fill="#626264" font-size="16" font-weight="400" font-family="Consolas, monospace">paper   #F2F2F2</text>
+<text x="26" y="76" fill="#626264" font-size="16" font-weight="400" font-family="Consolas, monospace">paper   #FCFCFC</text>
 <rect x="324" y="22" width="130" height="60" fill="#FFFFFF" stroke="#C4C4C5"/>
 <text x="355" y="58" fill="#424245" font-size="16" font-weight="400" font-family="Consolas, monospace">#FFFFFF</text>
 <rect x="26" y="104" width="428" height="1" fill="#C4C4C5" stroke="none"/>
