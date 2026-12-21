@@ -1,0 +1,51 @@
+@import "tailwindcss" source("../");
+@import "./theme.css" layer(base);
+@theme {
+  --color-*: initial;
+  --text-*: initial;
+  --text-sm:14px; --text-base:16px; --text-lg:20px; --text-xl:24px; --text-2xl:32px;
+  --font-weight-*:initial;
+  --font-weight-normal:400; --font-weight-semibold:600;
+  --radius-*:initial; --radius-md:6px;
+  --spacing:4px;
+}
+@theme inline {
+  --font-sans:var(--sans); --font-mono:var(--mono);
+  --color-paper:var(--paper);
+  --color-ink:var(--ink);
+  --color-muted:var(--muted);
+  --color-wash:var(--wash);
+  --color-rule:var(--rule);
+  --color-accent:var(--accent);
+  --color-accent-hover:var(--accent-hover);
+  --color-accent-text:var(--accent-text);
+  --color-accent-soft:var(--accent-soft);
+  --color-important:var(--important);
+  --color-important-text:var(--important-text);
+  --color-important-soft:var(--important-soft);
+  --color-tip:var(--tip);
+  --color-tip-text:var(--tip-text);
+  --color-tip-soft:var(--tip-soft);
+  --color-warning:var(--warning);
+  --color-warning-text:var(--warning-text);
+  --color-warning-soft:var(--warning-soft);
+  --color-error:var(--error);
+  --color-error-text:var(--error-text);
+  --color-error-soft:var(--error-soft);
+}
+@layer base {
+  .tech {line-height:1.5;font-variant-numeric:tabular-nums}
+  .tech h1 {font-size:24px}
+  .tech h2 {font-size:20px}
+  .tech h3 {font-size:16px}
+  .tech :is(h1,h2,h3,b,strong,th,button[aria-selected=true]) {font-weight:600}
+  .tech small {font-size:14px;color:var(--muted)}
+  .tech button:enabled {cursor:pointer}
+  .tech button:enabled:hover {background:var(--accent-soft);color:var(--accent-text)}
+  .tech button:disabled {opacity:.55;cursor:not-allowed}
+  .tech :is(ol,ul) {padding-inline-start:24px;line-height:1.9}
+  .tech ol {list-style:decimal}
+  .tech ul {list-style:disc}
+  .tech svg.lucide {flex:none}
+  .tech dialog {margin:auto}
+}

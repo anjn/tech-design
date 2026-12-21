@@ -1,0 +1,4 @@
+interface:
+  display_name: "技術デザイン"
+  short_description: "技術資料と操作画面の配色・レイアウト・実装を媒体ごとに統一する"
+  default_prompt: "$tech-design を使って、指定された技術資料や操作画面を共通のデザイン規則で作成してください。"

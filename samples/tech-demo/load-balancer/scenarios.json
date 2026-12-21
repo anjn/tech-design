@@ -1,0 +1,18 @@
+{
+  "initial": {
+    "mode": "Round Robin",
+    "requestsPerSecond": 10,
+    "serviceMs": {"A": 200, "B": 400, "C": 600, "D": 800},
+    "online": ["A", "B", "C", "D"],
+    "seed": 42,
+    "running": false
+  },
+  "instructions": "各ケースは初期状態から開始。actionsの各項目は論理時刻ms、操作、引数の順。pauseForは指定した実時間msだけ一時停止して再開する。checkMsは操作後の観測時刻。自動再生機能は不要。",
+  "cases": [
+    {"id":"baseline","actions":[[0,"start"]],"checkMs":[1000,2000]},
+    {"id":"least","actions":[[0,"mode","Least Connections"],[0,"start"]],"checkMs":[1000]},
+    {"id":"random","actions":[[0,"mode","Random"],[0,"start"]],"checkMs":[1000]},
+    {"id":"outage","actions":[[0,"start"],[1000,"stop","A"],[1000,"stop","B"],[1000,"stop","C"],[1000,"stop","D"],[1500,"recover","C"]],"checkMs":[1000,1500,2200]},
+    {"id":"live","actions":[[0,"start"],[1000,"pauseFor",2000],[1000,"requestsPerSecond",100],[1000,"serviceMs","A",3000],[1000,"mode","Least Connections"],[32000,"reset"]],"checkMs":[1000,1100,31900,32000]}
+  ]
+}

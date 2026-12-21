@@ -1,0 +1,21 @@
+# Local experiments and release archives
+/results/
+/*.zip
+/preview/
+/diagram-preview/
+/demo-preview/
+
+# Generated dependencies and builds
+node_modules/
+dist/
+.vite/
+*.tsbuildinfo
+__pycache__/
+*.py[cod]
+.venv/
+
+# Local configuration
+.env
+.env.*
+!.env.example
+.DS_Store

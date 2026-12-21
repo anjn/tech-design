@@ -1,0 +1,24 @@
+{
+  "name": "tech-design-vue",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "check": "vue-tsc --noEmit && node scripts/check-design.mjs",
+    "build": "npm run check && vite build && node scripts/notices.mjs"
+  },
+  "dependencies": {
+    "@lucide/vue": "1.94.0",
+    "echarts": "6.0.0",
+    "vue": "3.5.22"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "4.1.18",
+    "@vitejs/plugin-vue": "6.0.3",
+    "tailwindcss": "4.1.18",
+    "typescript": "5.9.3",
+    "vite": "7.3.8",
+    "vite-plugin-singlefile": "2.3.0",
+    "vue-tsc": "3.2.2"
+  }
+}
