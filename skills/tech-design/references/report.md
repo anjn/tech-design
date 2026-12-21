@@ -71,7 +71,18 @@ document は題名を一度だけ出力し、共通CSS、[操作処理](../asset
 ### 折り返しと折りたたみ
 
 - コピーの左にLucideのwrap-textを置く。初期は横スクロール。各ブロックで独立して右端折り返しを切り替え、有効時は色とaria-pressedで示す。
-- 元コードの改行で数え、末尾の改行を余分な1行としない。4行以下は全文表示、5行以上は先頭4行のみ表示。下部にchevron-downと「残り○行を表示」を置き、展開時は「折りたたむ」に変える。折り返しは行数に含めない。
+- 折りたたみはブロックごとに指定する。指定がなければ長さにかかわらず全文を表示し、折りたたみボタンは付けない。原稿の details による折りたたみとは独立して扱う。
+- `collapse=True` は先頭4行を表示する。`preview_lines` は1以上の整数で、単独でも折りたたみを有効にする。`collapse=False` を明示した場合は行数指定より優先し、全文を表示する。
+
+```python
+listing(source, "Python")                                  # 全文
+listing(source, "Python", collapse=True)                   # 先頭4行
+listing(source, "Python", preview_lines=8)                 # 先頭8行
+listing(source, "Python", collapse=True, preview_lines=2)  # 先頭2行
+listing(source, "Python", collapse=False, preview_lines=2) # 全文
+```
+
+- 元コードの改行で数え、末尾の改行を余分な1行としない。指定行数以下なら全文を表示し、ボタンは付けない。隠れる行があるときだけ下部にchevron-downと「残り○行を表示」を置き、展開時は「折りたたむ」に変える。折り返しは行数に含めない。
 - コピー対象は常に元の全文。手動コピーへの切替時は先に展開する。印刷時とJS無効時は全文を表示し、操作部は非表示。印刷では長い行を折り返す。
 
 ## 検査

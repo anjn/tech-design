@@ -104,11 +104,13 @@
         wrap.dataset.tip = on ? (ja ? '折り返しを解除' : 'Unwrap lines') : (ja ? '折り返す' : 'Wrap lines');
       };
     }
-    // Split at the fourth newline, preserving spans and the original textContent.
+    const preview = Number(block.dataset.previewLines);
+    if (!Number.isSafeInteger(preview) || preview < 1) return;
+    // Split at the requested boundary without losing highlight spans or source text.
     const lines = code.textContent.replace(/\n$/, '').split('\n');
-    if (lines.length <= 4) return;
+    if (lines.length <= preview) return;
     const walker = document.createTreeWalker(code, NodeFilter.SHOW_TEXT);
-    let offset = lines.slice(0, 4).join('\n').length;
+    let offset = lines.slice(0, preview).join('\n').length;
     let node = walker.nextNode();
     while (node && offset > node.length) {
       offset -= node.length;
@@ -134,7 +136,7 @@
       block.classList.toggle('collapsed', !open);
       fold.setAttribute('aria-expanded', String(open));
       label.textContent = open ? (ja ? '折りたたむ' : 'Collapse')
-        : (ja ? '残り' + (lines.length - 4) + '行を表示' : 'Show remaining lines (' + (lines.length - 4) + ')');
+        : (ja ? '残り' + (lines.length - preview) + '行を表示' : 'Show remaining lines (' + (lines.length - preview) + ')');
     }
     fold.onclick = () => {
       const open = block.classList.contains('collapsed');

@@ -48,12 +48,21 @@ def highlight(source, language):
     return "".join(parts) if any(part.startswith("<span ") for part in parts) else basic_highlight(source, language)
 
 
-def listing(source, language, filename="", *, formatter=highlight, lang="ja"):
+def listing(source, language, filename="", *, formatter=highlight, lang="ja",
+            collapse=None, preview_lines=None):
+    """Show all lines unless folding is requested. Explicit False wins."""
+    if collapse is not None and not isinstance(collapse, bool):
+        raise TypeError("collapse must be a boolean or None")
+    if preview_lines is not None and (type(preview_lines) is not int or preview_lines < 1):
+        raise ValueError("preview_lines must be a positive integer")
+    preview = ""
+    if collapse is True or (collapse is None and preview_lines is not None):
+        preview = f' data-preview-lines="{preview_lines or 4}"'
     name = escape(filename or language)
     label = name + " をコピー" if lang.startswith("ja") else "Copy " + name
     file_html = f"<small>{escape(filename)}</small>" if filename else ""
     code = formatter(source, language).replace("{", "&#123;")
-    return (f'<div class="listing"><header><strong>{escape(language)}</strong>{file_html}'
+    return (f'<div class="listing"{preview}><header><strong>{escape(language)}</strong>{file_html}'
             '<button type="button" class="wrap" aria-pressed="false" hidden>{{lucide:wrap-text}}</button>'
             f'<button type="button" class="copy" hidden aria-label="{label}">'
             '{{lucide:copy}}{{lucide:check}}</button></header>'
