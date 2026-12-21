@@ -9,6 +9,16 @@
 | [1画面の技術デモ](skills/tech-design/references/demo.md)・[Webアプリ](skills/tech-design/references/vue.md) | Vue 3、TypeScript、Tailwind CSS 4、Vite、ECharts、Lucideと[共通部品](skills/tech-design/templates/vue/src/components/) |
 | [スライド](skills/tech-design/references/slides.md)・[動画](skills/tech-design/references/video.md) | レイアウトと制作手順のガイド |
 
+## Light / Dark カラーパレット
+
+左右の見本全体に、実際の背景色（`paper`）を使っています。Light は `#F2F2F2`、Dark は `#1C212F` です。右上の白と黒は、背景の明るさを比較するための色見本です。
+
+![共通カラーパレット。左はLight、右はDark。各テーマの背景、補助背景、罫線、文字色、5種類のアクセント色を比較](docs/palette.svg)
+
+上段は補助背景（`wash`）、罫線（`rule`）、補助文字（`muted`）、本文（`ink`）です。下段は各アクセントの暗色・基本色・明色を並べ、基本色のカラーコードと淡い背景上の文字色を示しています。
+
+[配色の使い方](skills/tech-design/references/colors.md) · [色の定義](skills/tech-design/assets/theme.css)
+
 ## 別のプロジェクトで使う
 
 このリポジトリを取得し、[skills/tech-design](skills/tech-design/) をディレクトリごとコピーします。スキル本体は [SKILL.md](skills/tech-design/SKILL.md) です。サンプルや評価資料は実行時に不要です。
@@ -51,7 +61,7 @@ node ../../scripts/capture.mjs dist/index.html --profile 1920x1080-light \
   --setup ../../scripts/check-vue-preview.js --out ../../../../results/vue-preview
 ```
 
-[共通テーマ](skills/tech-design/assets/theme.css) を変更したときは、テンプレート内の [theme.css](skills/tech-design/templates/vue/src/styles/theme.css) にも同じ内容をコピーします。
+[共通テーマ](skills/tech-design/assets/theme.css) を変更したときは、テンプレート内の [theme.css](skills/tech-design/templates/vue/src/styles/theme.css) にも同じ内容をコピーします。リポジトリのルートで `python3 docs/palette.py` を実行すると、READMEの色見本を再生成できます。
 
 ## サンプルで比較する
 

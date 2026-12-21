@@ -1,0 +1,123 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="504" viewBox="0 0 960 504" font-family="Arial, sans-serif">
+<title>Light / Dark — tech-design</title>
+<g transform="translate(0 0)">
+<rect x="0" y="0" width="480" height="504" fill="#F2F2F2" stroke="none"/>
+<text x="26" y="44" fill="#424245" font-size="26" font-weight="600">Light</text>
+<text x="26" y="76" fill="#626264" font-size="16" font-weight="400" font-family="Consolas, monospace">paper   #F2F2F2</text>
+<rect x="324" y="22" width="130" height="60" fill="#FFFFFF" stroke="#C4C4C5"/>
+<text x="355" y="58" fill="#424245" font-size="16" font-weight="400" font-family="Consolas, monospace">#FFFFFF</text>
+<rect x="26" y="104" width="428" height="1" fill="#C4C4C5" stroke="none"/>
+<rect x="26" y="128" width="98" height="40" fill="#E6E6E7" stroke="none"/>
+<text x="26" y="191" fill="#424245" font-size="16" font-weight="600">wash</text>
+<text x="26" y="212" fill="#626264" font-size="15" font-weight="400" font-family="Consolas, monospace">#E6E6E7</text>
+<rect x="136" y="128" width="98" height="40" fill="#C4C4C5" stroke="none"/>
+<text x="136" y="191" fill="#424245" font-size="16" font-weight="600">rule</text>
+<text x="136" y="212" fill="#626264" font-size="15" font-weight="400" font-family="Consolas, monospace">#C4C4C5</text>
+<rect x="246" y="128" width="98" height="40" fill="#626264" stroke="none"/>
+<text x="246" y="191" fill="#424245" font-size="16" font-weight="600">muted</text>
+<text x="246" y="212" fill="#626264" font-size="15" font-weight="400" font-family="Consolas, monospace">#626264</text>
+<rect x="356" y="128" width="98" height="40" fill="#424245" stroke="none"/>
+<text x="356" y="191" fill="#424245" font-size="16" font-weight="600">ink</text>
+<text x="356" y="212" fill="#626264" font-size="15" font-weight="400" font-family="Consolas, monospace">#424245</text>
+<text x="26" y="258" fill="#626264" font-size="14" font-weight="400">Role</text>
+<text x="148" y="258" fill="#626264" font-size="14" font-weight="400">Dark</text>
+<text x="196" y="258" fill="#626264" font-size="14" font-weight="400">Base</text>
+<text x="244" y="258" fill="#626264" font-size="14" font-weight="400">Light</text>
+<text x="368" y="258" fill="#626264" font-size="14" font-weight="400">Soft + text</text>
+<text x="26" y="294" fill="#424245" font-size="16" font-weight="600">accent</text>
+<rect x="148" y="272" width="48" height="32" fill="#193E98" stroke="none"/>
+<rect x="196" y="272" width="48" height="32" fill="#2557CE" stroke="none"/>
+<rect x="244" y="272" width="48" height="32" fill="#4F7BDB" stroke="none"/>
+<text x="302" y="294" fill="#424245" font-size="14" font-weight="400" font-family="Consolas, monospace">#2557CE</text>
+<rect x="384" y="272" width="70" height="32" fill="#DCE3F0" stroke="none"/>
+<text x="408" y="294" fill="#193E98" font-size="17" font-weight="600">Aa</text>
+<text x="26" y="336" fill="#424245" font-size="16" font-weight="600">important</text>
+<rect x="148" y="314" width="48" height="32" fill="#5A25A5" stroke="none"/>
+<rect x="196" y="314" width="48" height="32" fill="#7B36DE" stroke="none"/>
+<rect x="244" y="314" width="48" height="32" fill="#9267E8" stroke="none"/>
+<text x="302" y="336" fill="#424245" font-size="14" font-weight="400" font-family="Consolas, monospace">#7B36DE</text>
+<rect x="384" y="314" width="70" height="32" fill="#E5E1F2" stroke="none"/>
+<text x="408" y="336" fill="#5A25A5" font-size="17" font-weight="600">Aa</text>
+<text x="26" y="378" fill="#424245" font-size="16" font-weight="600">tip</text>
+<rect x="148" y="356" width="48" height="32" fill="#2B602B" stroke="none"/>
+<rect x="196" y="356" width="48" height="32" fill="#3D843E" stroke="none"/>
+<rect x="244" y="356" width="48" height="32" fill="#659C64" stroke="none"/>
+<text x="302" y="378" fill="#424245" font-size="14" font-weight="400" font-family="Consolas, monospace">#3D843E</text>
+<rect x="384" y="356" width="70" height="32" fill="#E0E7DF" stroke="none"/>
+<text x="408" y="378" fill="#2B602B" font-size="17" font-weight="600">Aa</text>
+<text x="26" y="420" fill="#424245" font-size="16" font-weight="600">warning</text>
+<rect x="148" y="398" width="48" height="32" fill="#925209" stroke="none"/>
+<rect x="196" y="398" width="48" height="32" fill="#C57110" stroke="none"/>
+<rect x="244" y="398" width="48" height="32" fill="#D28E51" stroke="none"/>
+<text x="302" y="420" fill="#424245" font-size="14" font-weight="400" font-family="Consolas, monospace">#C57110</text>
+<rect x="384" y="398" width="70" height="32" fill="#EFE5DE" stroke="none"/>
+<text x="408" y="420" fill="#925209" font-size="17" font-weight="600">Aa</text>
+<text x="26" y="462" fill="#424245" font-size="16" font-weight="600">error</text>
+<rect x="148" y="440" width="48" height="32" fill="#8A1224" stroke="none"/>
+<rect x="196" y="440" width="48" height="32" fill="#BB1C34" stroke="none"/>
+<rect x="244" y="440" width="48" height="32" fill="#CE575B" stroke="none"/>
+<text x="302" y="462" fill="#424245" font-size="14" font-weight="400" font-family="Consolas, monospace">#BB1C34</text>
+<rect x="384" y="440" width="70" height="32" fill="#F0DFDE" stroke="none"/>
+<text x="408" y="462" fill="#8A1224" font-size="17" font-weight="600">Aa</text>
+</g>
+<g transform="translate(480 0)">
+<rect x="0" y="0" width="480" height="504" fill="#1C212F" stroke="none"/>
+<text x="26" y="44" fill="#D2D2D4" font-size="26" font-weight="600">Dark</text>
+<text x="26" y="76" fill="#A9ABB0" font-size="16" font-weight="400" font-family="Consolas, monospace">paper   #1C212F</text>
+<rect x="324" y="22" width="130" height="60" fill="#000000" stroke="#424753"/>
+<text x="355" y="58" fill="#D2D2D4" font-size="16" font-weight="400" font-family="Consolas, monospace">#000000</text>
+<rect x="26" y="104" width="428" height="1" fill="#424753" stroke="none"/>
+<rect x="26" y="128" width="98" height="40" fill="#252A38" stroke="none"/>
+<text x="26" y="191" fill="#D2D2D4" font-size="16" font-weight="600">wash</text>
+<text x="26" y="212" fill="#A9ABB0" font-size="15" font-weight="400" font-family="Consolas, monospace">#252A38</text>
+<rect x="136" y="128" width="98" height="40" fill="#424753" stroke="none"/>
+<text x="136" y="191" fill="#D2D2D4" font-size="16" font-weight="600">rule</text>
+<text x="136" y="212" fill="#A9ABB0" font-size="15" font-weight="400" font-family="Consolas, monospace">#424753</text>
+<rect x="246" y="128" width="98" height="40" fill="#A9ABB0" stroke="none"/>
+<text x="246" y="191" fill="#D2D2D4" font-size="16" font-weight="600">muted</text>
+<text x="246" y="212" fill="#A9ABB0" font-size="15" font-weight="400" font-family="Consolas, monospace">#A9ABB0</text>
+<rect x="356" y="128" width="98" height="40" fill="#D2D2D4" stroke="none"/>
+<text x="356" y="191" fill="#D2D2D4" font-size="16" font-weight="600">ink</text>
+<text x="356" y="212" fill="#A9ABB0" font-size="15" font-weight="400" font-family="Consolas, monospace">#D2D2D4</text>
+<text x="26" y="258" fill="#A9ABB0" font-size="14" font-weight="400">Role</text>
+<text x="148" y="258" fill="#A9ABB0" font-size="14" font-weight="400">Dark</text>
+<text x="196" y="258" fill="#A9ABB0" font-size="14" font-weight="400">Base</text>
+<text x="244" y="258" fill="#A9ABB0" font-size="14" font-weight="400">Light</text>
+<text x="368" y="258" fill="#A9ABB0" font-size="14" font-weight="400">Soft + text</text>
+<text x="26" y="294" fill="#D2D2D4" font-size="16" font-weight="600">accent</text>
+<rect x="148" y="272" width="48" height="32" fill="#5B7CAC" stroke="none"/>
+<rect x="196" y="272" width="48" height="32" fill="#7DA8E8" stroke="none"/>
+<rect x="244" y="272" width="48" height="32" fill="#97BAEE" stroke="none"/>
+<text x="302" y="294" fill="#D2D2D4" font-size="14" font-weight="400" font-family="Consolas, monospace">#7DA8E8</text>
+<rect x="384" y="272" width="70" height="32" fill="#252D3F" stroke="none"/>
+<text x="408" y="294" fill="#97BAEE" font-size="17" font-weight="600">Aa</text>
+<text x="26" y="336" fill="#D2D2D4" font-size="16" font-weight="600">important</text>
+<rect x="148" y="314" width="48" height="32" fill="#8569AB" stroke="none"/>
+<rect x="196" y="314" width="48" height="32" fill="#B48FE7" stroke="none"/>
+<rect x="244" y="314" width="48" height="32" fill="#C2A6ED" stroke="none"/>
+<text x="302" y="336" fill="#D2D2D4" font-size="14" font-weight="400" font-family="Consolas, monospace">#B48FE7</text>
+<rect x="384" y="314" width="70" height="32" fill="#292B3F" stroke="none"/>
+<text x="408" y="336" fill="#C2A6ED" font-size="17" font-weight="600">Aa</text>
+<text x="26" y="378" fill="#D2D2D4" font-size="16" font-weight="600">tip</text>
+<rect x="148" y="356" width="48" height="32" fill="#6C9574" stroke="none"/>
+<rect x="196" y="356" width="48" height="32" fill="#93CA9E" stroke="none"/>
+<rect x="244" y="356" width="48" height="32" fill="#A9D5B1" stroke="none"/>
+<text x="302" y="378" fill="#D2D2D4" font-size="14" font-weight="400" font-family="Consolas, monospace">#93CA9E</text>
+<rect x="384" y="356" width="70" height="32" fill="#26303A" stroke="none"/>
+<text x="408" y="378" fill="#A9D5B1" font-size="17" font-weight="600">Aa</text>
+<text x="26" y="420" fill="#D2D2D4" font-size="16" font-weight="600">warning</text>
+<rect x="148" y="398" width="48" height="32" fill="#AE9B6B" stroke="none"/>
+<rect x="196" y="398" width="48" height="32" fill="#EAD192" stroke="none"/>
+<rect x="244" y="398" width="48" height="32" fill="#EEDAA9" stroke="none"/>
+<text x="302" y="420" fill="#D2D2D4" font-size="14" font-weight="400" font-family="Consolas, monospace">#EAD192</text>
+<rect x="384" y="398" width="70" height="32" fill="#2D3039" stroke="none"/>
+<text x="408" y="420" fill="#EEDAA9" font-size="17" font-weight="600">Aa</text>
+<text x="26" y="462" fill="#D2D2D4" font-size="16" font-weight="600">error</text>
+<rect x="148" y="440" width="48" height="32" fill="#A54F65" stroke="none"/>
+<rect x="196" y="440" width="48" height="32" fill="#DE6D8A" stroke="none"/>
+<rect x="244" y="440" width="48" height="32" fill="#E88BA0" stroke="none"/>
+<text x="302" y="462" fill="#D2D2D4" font-size="14" font-weight="400" font-family="Consolas, monospace">#DE6D8A</text>
+<rect x="384" y="440" width="70" height="32" fill="#2E2938" stroke="none"/>
+<text x="408" y="462" fill="#E88BA0" font-size="17" font-weight="600">Aa</text>
+</g>
+</svg>
