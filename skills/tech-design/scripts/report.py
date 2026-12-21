@@ -1,6 +1,7 @@
 """Build standalone reports from trusted HTML fragments. Escape untrusted data."""
 from html import escape
 from pathlib import Path
+from urllib.parse import quote
 from math import isfinite
 from inline_lucide import render
 from basic_highlight import basic_highlight
@@ -134,6 +135,9 @@ def figure(number, title, description, svg_content, width, height, *, lang="ja",
 def document(title, body_html, *, lang="ja"):
     """body_html excludes the title. Pass trusted markup, not raw user input."""
     css = "\n".join((ASSETS / f).read_text(encoding="utf-8") for f in ("theme.css", "report.css"))
+    # Inline the same Lucide mask used by the standalone stylesheet.
+    check = (ASSETS / "lucide/check.svg").read_text(encoding="utf-8")
+    css = css.replace('url("lucide/check.svg")', f'url("data:image/svg+xml,{quote(check)}")')
     js = (ASSETS / "report.js").read_text(encoding="utf-8")
     title = escape(title).replace("{", "&#123;")
     contents = "目次" if lang.startswith("ja") else "Contents"

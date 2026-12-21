@@ -51,6 +51,20 @@
 .report .caution { --tone:var(--error-text); --surface:var(--error-soft) }
 .report .task { list-style:none; margin-block:6px }
 .report .task > input { margin-inline:0 var(--close); accent-color:var(--accent-text) }
+@media screen and (forced-colors: none) {
+  .report .task > input[type=checkbox]:disabled {
+    appearance:none; opacity:1; display:inline-grid; place-items:center;
+    width:16px; height:16px; vertical-align:-2px;
+    border:1.5px solid var(--muted); border-radius:3px; background:var(--paper);
+  }
+  .report .task > input[type=checkbox]:disabled:checked {
+    background:var(--accent); border-color:var(--accent);
+  }
+  .report .task > input[type=checkbox]:disabled:checked::before {
+    content:""; width:14px; height:14px; background:var(--paper);
+    mask:url("lucide/check.svg") center / contain no-repeat;
+  }
+}
 .report :not(pre) > code { font-size:var(--small); border-radius:var(--unit); padding-inline:var(--unit); background:var(--wash); color:var(--accent-text) }
 .report pre { margin:0; padding:var(--gap); background:var(--wash); font-size:var(--small); line-height:1.75; tab-size:4 }
 .report pre .kw { color:var(--important-text); font-weight:700 }

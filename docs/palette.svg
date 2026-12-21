@@ -7,9 +7,9 @@
 <rect x="324" y="22" width="130" height="60" fill="#FFFFFF" stroke="#C4C4C5"/>
 <text x="355" y="58" fill="#424245" font-size="16" font-weight="400" font-family="Consolas, monospace">#FFFFFF</text>
 <rect x="26" y="104" width="428" height="1" fill="#C4C4C5" stroke="none"/>
-<rect x="26" y="128" width="98" height="40" fill="#E6E6E7" stroke="none"/>
+<rect x="26" y="128" width="98" height="40" fill="#F0F0F1" stroke="none"/>
 <text x="26" y="191" fill="#424245" font-size="16" font-weight="600">wash</text>
-<text x="26" y="212" fill="#626264" font-size="15" font-weight="400" font-family="Consolas, monospace">#E6E6E7</text>
+<text x="26" y="212" fill="#626264" font-size="15" font-weight="400" font-family="Consolas, monospace">#F0F0F1</text>
 <rect x="136" y="128" width="98" height="40" fill="#C4C4C5" stroke="none"/>
 <text x="136" y="191" fill="#424245" font-size="16" font-weight="600">rule</text>
 <text x="136" y="212" fill="#626264" font-size="15" font-weight="400" font-family="Consolas, monospace">#C4C4C5</text>
