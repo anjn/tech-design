@@ -81,20 +81,20 @@
   font-size:var(--meta); line-height:1.4;
 }
 .report .listing small { font:var(--meta) var(--mono); color:var(--muted) }
-.report :is(.copy,.wrap,.switch) {
+.report :is(.download,.copy,.wrap,.switch) {
   flex:none; width:var(--control); height:var(--control); padding:0;
   background:transparent; border:0; color:var(--muted); cursor:pointer; border-radius:var(--radius);
 }
 .report .switch { margin-left:auto }
 .report .wrap { margin-left:auto; position:relative }
-.report .copy { position:relative; margin-left:calc(-1 * var(--close)) }
-.report :is(.copy,.wrap,.switch):hover { color:var(--accent-text); background:var(--accent-soft) }
-.report :is(.copy,.wrap):is(:hover,:focus-visible)::after {
+.report :is(.download,.copy) { position:relative; margin-left:calc(-1 * var(--close)) }
+.report :is(.download,.copy,.wrap,.switch):hover { color:var(--accent-text); background:var(--accent-soft) }
+.report :is(.download,.copy,.wrap):is(:hover,:focus-visible)::after {
   content:attr(data-tip); position:absolute; bottom:100%; right:0; width:max-content; max-width:60vw;
   background:var(--ink); color:var(--paper); padding:var(--unit) var(--close);
 }
 .report button svg.lucide { margin:auto }
-.report :is(.copy,.wrap) svg.lucide { width:16px; height:16px }
+.report :is(.download,.copy,.wrap) svg.lucide { width:16px; height:16px }
 :root:not([data-theme="dark"]) .report .switch .lucide-moon,
 :root[data-theme="dark"] .report .switch .lucide-sun,
 .report .copy:not(.done) .lucide-check,.report .copy.done .lucide-copy { display:none }
@@ -104,7 +104,7 @@
   .report .title-row h1 { font-size:var(--heading) }
 }
 @media print {
-  .report :is(.copy,.wrap,.switch) { display:none }
+  .report :is(.download,.copy,.wrap,.switch) { display:none }
   .report :is(figure,tr,pre,.listing) { break-inside:avoid }
   .report :is(h2,h3) { break-after:avoid }
   .report pre { white-space:pre-wrap }

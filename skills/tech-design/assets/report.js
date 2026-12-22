@@ -104,6 +104,19 @@
         wrap.dataset.tip = on ? (ja ? '折り返しを解除' : 'Unwrap lines') : (ja ? '折り返す' : 'Wrap lines');
       };
     }
+    const download = block.querySelector('.download');
+    if (download) {
+      download.hidden = false;
+      download.dataset.tip = ja ? 'ダウンロード' : 'Download';
+      download.onclick = () => {
+        const blob = new Blob([code.textContent], {type:'text/plain;charset=utf-8'});
+        const link = document.createElement('a');
+        link.href = URL.createObjectURL(blob);
+        link.download = download.dataset.filename;
+        link.click();
+        setTimeout(() => URL.revokeObjectURL(link.href), 30000);
+      };
+    }
     const preview = Number(block.dataset.previewLines);
     if (!Number.isSafeInteger(preview) || preview < 1) return;
     // Split at the requested boundary without losing highlight spans or source text.

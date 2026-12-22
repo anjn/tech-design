@@ -5,7 +5,11 @@ const source = blocks[0].querySelector('code').textContent;
 const lines = source.replace(/\n$/, '').split('\n');
 const check = (ok, message) => { if (!ok) throw Error(message); };
 check(blocks.length === previews.length && lines.length === 7, 'fixture');
-let copied;
+// Read the Blob before navigation, without writing to the user's downloads folder.
+let copied, saved;
+HTMLAnchorElement.prototype.click = function () {
+  saved = {name:this.download, bytes:fetch(this.href).then(r=>r.arrayBuffer())};
+};
 Object.defineProperty(navigator, 'clipboard', {value: {writeText(text) { copied = text; }}});
 for (const [i, block] of blocks.entries()) {
   const code = block.querySelector('code');
@@ -17,6 +21,12 @@ for (const [i, block] of blocks.entries()) {
   copied = null;
   block.querySelector('.copy').click();
   check(copied === source, 'copy ' + i);
+  saved = null;
+  block.querySelector('.download').click();
+  check(saved.name === 'ttl30.py', 'download filename ' + i);
+  const actual = new Uint8Array(await saved.bytes);
+  const expected = new TextEncoder().encode(source);
+  check(actual.length === expected.length && actual.every((b,j)=>b===expected[j]), 'download bytes ' + i);
   if (!n) {
     check(!block.querySelector('.code-tail') && code.innerText === source, 'full ' + i);
     continue;

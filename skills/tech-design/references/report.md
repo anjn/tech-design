@@ -74,6 +74,12 @@ document は題名を一度だけ出力し、共通CSS、[操作処理](../asset
 
 言語を指定して listing を呼ぶ。生成時にPygmentsを優先し、未導入・未対応時は同梱の [簡易ハイライト](../scripts/basic_highlight.py) が自動で基本トークンを色分けする。Pygmentsがない場合も言語指定を外したり、無加工のエスケープ関数で代替したりしない。特殊な構文には formatter(source, language) を渡し、エスケープ済みHTMLに span.kw、.str、.comment、.literal を付ける。CSSの定義だけで完了としない。原文の字下げと改行を保つ。プレーンテキストは色分け不要。
 
+### ソースコードのダウンロード
+
+- `listing` の `download` が未指定なら、ファイル名の末尾が「名前＋拡張子」の場合だけ、コピーの右にLucideのdownloadを置く。例は `main.py`、`src/app.test.ts`。ファイル名なし、説明用ラベル、`.env`、`Makefile`、末尾がドットだけの名前では表示しない。
+- `download=True` で拡張子のないファイルも対象にできる。名前が空なら `code.txt` を使う。`download=False` は常に非表示。ログ・出力例などソース以外にファイル名を付けるときは明示的に無効にする。
+- 保存名にはパスを含めない。折りたたみと折り返しに関係なく、強調用HTMLを除いた全文をUTF-8（BOMなし）で保存する。印刷時・JS無効時はボタンを非表示にする。
+
 ### 折り返しと折りたたみ
 
 - コピーの左にLucideのwrap-textを置く。初期は横スクロール。各ブロックで独立して右端折り返しを切り替え、有効時は色とaria-pressedで示す。

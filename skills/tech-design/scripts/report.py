@@ -1,6 +1,7 @@
 """Build standalone reports from trusted HTML fragments. Escape untrusted data."""
 from html import escape
 from pathlib import Path
+import re
 from urllib.parse import quote
 from math import isfinite
 from inline_lucide import render
@@ -50,7 +51,7 @@ def highlight(source, language):
 
 
 def listing(source, language, filename="", *, formatter=highlight, lang="ja",
-            collapse=None, preview_lines=None):
+            collapse=None, preview_lines=None, download=None):
     """Show all lines unless folding is requested. Explicit False wins."""
     if collapse is not None and not isinstance(collapse, bool):
         raise TypeError("collapse must be a boolean or None")
@@ -59,6 +60,19 @@ def listing(source, language, filename="", *, formatter=highlight, lang="ja",
     preview = ""
     if collapse is True or (collapse is None and preview_lines is not None):
         preview = f' data-preview-lines="{preview_lines or 4}"'
+    if download is not None and not isinstance(download, bool):
+        raise TypeError("download must be a boolean or None")
+    basename = filename.replace("\\", "/").split("/")[-1].strip()
+    stem, _, extension = basename.rpartition(".")
+    if download is None:
+        download = bool(stem.strip(". ") and re.fullmatch(r"[\w+-]+", extension))
+    download_button = ""
+    if download:
+        target = escape(basename if basename.strip(". ") else "code.txt")
+        action = target + " をダウンロード" if lang.startswith("ja") else "Download " + target
+        download_button = (
+            f'<button type="button" class="download" hidden data-filename="{target}" '
+            f'aria-label="{action}">{{{{lucide:download}}}}</button>')
     name = escape(filename or language)
     label = name + " をコピー" if lang.startswith("ja") else "Copy " + name
     file_html = f"<small>{escape(filename)}</small>" if filename else ""
@@ -66,7 +80,8 @@ def listing(source, language, filename="", *, formatter=highlight, lang="ja",
     return (f'<div class="listing"{preview}><header><strong>{escape(language)}</strong>{file_html}'
             '<button type="button" class="wrap" aria-pressed="false" hidden>{{lucide:wrap-text}}</button>'
             f'<button type="button" class="copy" hidden aria-label="{label}">'
-            '{{lucide:copy}}{{lucide:check}}</button></header>'
+            '{{lucide:copy}}{{lucide:check}}</button>'
+            f'{download_button}</header>'
             f'<pre><code>{code}</code></pre></div>')
 
 
