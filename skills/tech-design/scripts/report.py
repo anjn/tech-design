@@ -141,6 +141,11 @@ def document(title, body_html, *, lang="ja"):
     js = (ASSETS / "report.js").read_text(encoding="utf-8")
     title = escape(title).replace("{", "&#123;")
     contents = "目次" if lang.startswith("ja") else "Contents"
+    actions = (("minus", "縮小", "Zoom out"), ("plus", "拡大", "Zoom in"),
+               ("expand", "画面に合わせる", "Fit to screen"), ("x", "閉じる", "Close"))
+    controls = "".join(
+        f'<button type="button" data-action="{icon}" aria-label="{jp if lang.startswith("ja") else en}">'
+        f'{{{{lucide:{icon}}}}}</button>' for icon, jp, en in actions)
     return render(f'<!doctype html><html lang="{escape(lang)}"><head><meta charset="utf-8">'
                   '<meta name="viewport" content="width=device-width, initial-scale=1">'
                   f'<title>{title}</title><style>{css}</style></head><body class="tech">'
@@ -151,4 +156,7 @@ def document(title, body_html, *, lang="ja"):
                   f'<nav aria-label="{contents}"></nav></details>'
                   '<button type="button" class="switch" hidden>{{lucide:sun}}{{lucide:moon}}</button>'
                   '<template class="fold-icon">{{lucide:chevron-down}}</template></div>'
-                  f'<header class="title-row"><h1>{title}</h1></header>{body_html}</main><script>{js}</script></body></html>')
+                  f'<header class="title-row"><h1>{title}</h1></header>{body_html}'
+                  '<dialog class="media-viewer"><header><strong></strong>'
+                  f'{controls}</header><div class="media-stage" tabindex="0"></div></dialog>'
+                  f'</main><script>{js}</script></body></html>')

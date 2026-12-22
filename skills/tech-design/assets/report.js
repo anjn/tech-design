@@ -215,4 +215,126 @@
     document.fonts.ready.then(fit);
   }
   document.querySelectorAll('.report table').forEach(balanceColumns);
+  function setupMediaViewer(dialog) {
+    if (!dialog?.showModal) return;
+    const stage = dialog.querySelector('.media-stage');
+    const title = dialog.querySelector('strong');
+    const button = name => dialog.querySelector('[data-action="' + name + '"]');
+    const minus = button('minus'), plus = button('plus'), fit = button('expand');
+    const fallback = ja ? '画像' : 'Image';
+    for (const control of dialog.querySelectorAll('button')) {
+      control.title = control.getAttribute('aria-label');
+    }
+    let source, placeholder, ratio, scale, trigger, savedViewBox;
+    function resize(next = scale) {
+      if (!dialog.open) return;
+      scale = Math.max(1, Math.min(next, 8));
+      const space = dialog.clientWidth - 24;
+      const width = Math.min(space, (parseFloat(getComputedStyle(stage).maxHeight) - 24) * ratio);
+      stage.style.setProperty('--media-width', width * scale + 'px');
+      stage.style.setProperty('--media-height', width * scale / ratio + 'px');
+      minus.disabled = scale <= 1;
+      fit.disabled = minus.disabled;
+      plus.disabled = scale >= 8;
+    }
+    function zoom(factor) {
+      const x = (stage.scrollLeft + stage.clientWidth / 2) / stage.scrollWidth;
+      const y = (stage.scrollTop + stage.clientHeight / 2) / stage.scrollHeight;
+      resize(scale * factor);
+      stage.scrollLeft = x * stage.scrollWidth - stage.clientWidth / 2;
+      stage.scrollTop = y * stage.scrollHeight - stage.clientHeight / 2;
+    }
+    function show(media, opener, name) {
+      if (dialog.open) return;
+      const box = media.getBoundingClientRect();
+      if (!box.width || !box.height) return;
+      source = media;
+      trigger = opener;
+      title.textContent = name;
+      dialog.setAttribute('aria-label', name);
+      if (source.localName === 'img') {
+        const image = new Image();
+        image.alt = source.alt;
+        image.src = source.currentSrc || source.src;
+        ratio = source.naturalWidth ? source.naturalWidth / source.naturalHeight : box.width / box.height;
+        stage.append(image);
+      } else {
+        // Move, rather than duplicate, IDs used by markers, gradients and labels.
+        const view = source.viewBox.baseVal;
+        savedViewBox = source.getAttribute('viewBox');
+        if (!view.width || !view.height) source.setAttribute('viewBox', '0 0 ' + box.width + ' ' + box.height);
+        ratio = view.width / view.height;
+        const style = getComputedStyle(source);
+        stage.classList.toggle('pan', !!source.closest('.pan'));
+        stage.style.setProperty('--diagram-font', style.getPropertyValue('--diagram-font') || '15px');
+        placeholder = document.createElement('span');
+        Object.assign(placeholder.style, {display:style.display, width:box.width+'px', height:box.height+'px'});
+        source.replaceWith(placeholder);
+        stage.append(source);
+      }
+      dialog.showModal();
+      resize(1);
+      stage.scrollTo(0, 0);
+      button('x').focus({preventScroll:true});
+    }
+    function restore() {
+      if (!source) return;
+      if (placeholder) {
+        if (savedViewBox === null) source.removeAttribute('viewBox');
+        else source.setAttribute('viewBox', savedViewBox);
+        placeholder.replaceWith(source);
+        placeholder = null;
+      }
+      stage.replaceChildren();
+      stage.classList.remove('pan');
+      source = null;
+      trigger.focus({preventScroll:true});
+    }
+    function close() {
+      dialog.close();
+      restore();
+    }
+    minus.onclick = () => zoom(1/1.5);
+    plus.onclick = () => zoom(1.5);
+    fit.onclick = () => resize(1);
+    button('x').onclick = close;
+    dialog.oncancel = e => { e.preventDefault(); close(); };
+    dialog.onclose = () => { if (!dialog.open) restore(); };
+    function outside(e) {
+      const r = dialog.getBoundingClientRect();
+      return e.target === dialog && (e.clientX < r.left || e.clientX > r.right ||
+        e.clientY < r.top || e.clientY > r.bottom);
+    }
+    let pressedOutside = false;
+    dialog.onpointerdown = e => { pressedOutside = outside(e); };
+    dialog.onpointerup = e => {
+      if (pressedOutside && outside(e)) close();
+      pressedOutside = false;
+    };
+    addEventListener('resize', () => resize());
+    addEventListener('beforeprint', () => { if (dialog.open) close(); });
+    for (const media of report.querySelectorAll('img,svg')) {
+      if (media.closest('a,button,label,summary,dialog,.toolbar,.lucide,[aria-hidden="true"],[data-no-zoom],[role="button"],[role="link"]') ||
+          media.ownerSVGElement || media.matches('[usemap],[onclick],[role="presentation"],[role="none"]') ||
+          media.querySelector('a,[onclick],[role=button],[tabindex]')) continue;
+      const figure = media.closest('figure');
+      const name = media.closest('.pan')?.getAttribute('aria-label') ||
+        figure?.querySelector('figcaption')?.textContent.trim() || media.alt ||
+        media.getAttribute('aria-label') || media.querySelector('title')?.textContent || fallback;
+      const opener = media.parentElement.matches('.pan') && media.parentElement.childElementCount === 1
+        ? media.parentElement : media;
+      media.dataset.zoomable = '';
+      opener.tabIndex = 0;
+      opener.setAttribute('role', 'button');
+      opener.setAttribute('aria-haspopup', 'dialog');
+      opener.setAttribute('aria-label', ja ? name + 'を拡大表示' : 'Enlarge ' + name);
+      media.addEventListener('click', () => show(media, opener, name));
+      opener.addEventListener('keydown', e => {
+        if (e.target !== opener || (e.key !== 'Enter' && e.key !== ' ')) return;
+        e.preventDefault();
+        show(media, opener, name);
+      });
+    }
+  }
+  setupMediaViewer(report.querySelector('.media-viewer'));
 })();
